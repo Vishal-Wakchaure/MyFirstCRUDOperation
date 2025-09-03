@@ -28,7 +28,7 @@ public class DeveloperController {
     public ResponseEntity<List<Developer>> getAllData() {
 
         List<Developer> developerList = developerService.getAllDevelopers();
-        return new ResponseEntity<>(developerList,HttpStatus.OK);
+        return new ResponseEntity<>(developerList, HttpStatus.OK);
 
     }
 
@@ -36,34 +36,35 @@ public class DeveloperController {
     public ResponseEntity<Developer> getDeveloperById(@PathVariable("id") int id) {
 
         Developer developer = developerService.getDeveloperById(id);
-        return new ResponseEntity<>(developer,HttpStatus.OK);
+        return new ResponseEntity<>(developer, HttpStatus.OK);
 
     }
 
     @DeleteMapping("/deleteById/{id}")
-    public ResponseEntity<String> deleteById(@PathVariable("id") int id)  {
+    public ResponseEntity<String> deleteById(@PathVariable("id") int id) {
 
         String msg = developerService.deleteDeveloperById(id);
-        return new ResponseEntity<>(msg,HttpStatus.OK);
+        return new ResponseEntity<>(msg, HttpStatus.OK);
     }
+
     @PutMapping("/update/{id}")
-    public ResponseEntity<Developer> updateDeveloper(@PathVariable("id") int id , @RequestBody Developer developer ) {
-       Developer updateDeveloper =  developerService.upDateDeveloper(id, developer);
+    public ResponseEntity<Developer> updateDeveloper(@PathVariable("id") int id, @RequestBody Developer developer) {
+        Developer updateDeveloper = developerService.upDateDeveloper(id, developer);
         return new ResponseEntity<>(updateDeveloper, HttpStatus.OK);
 
     }
+
     @GetMapping("/filter")
     public ResponseEntity<List<Developer>> filterDeveloper(@RequestParam(required = false) String city,
-                                                           @RequestParam String gender){
+                                                           @RequestParam String gender) {
         List<Developer> sortedList = new ArrayList<>();
-    if(gender != null) {
-        sortedList = developerService.filterDataByGender(gender);
+        if (gender != null) {
+            sortedList = developerService.filterDataByGender(gender);
+        } else {
+            developerService.filterDataByCity(city);
+        }
+        return new ResponseEntity<>(sortedList, HttpStatus.OK);
     }
-    else {
-       developerService.filterDataByCity(city);
-    }
-        return new ResponseEntity<>(sortedList,HttpStatus.OK);
-   }
-   }
+}
 
 

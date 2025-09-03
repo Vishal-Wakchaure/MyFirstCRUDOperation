@@ -12,6 +12,5 @@ public class MyFirstCrudOperationApplication {
 		SpringApplication.run(MyFirstCrudOperationApplication.class,args);
 		System.err.println("Welcome to developer portal. Todays date is " + LocalDateTime.now());
 
-
 	}
 }
