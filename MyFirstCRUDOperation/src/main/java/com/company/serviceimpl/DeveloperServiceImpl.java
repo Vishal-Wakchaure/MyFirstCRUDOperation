@@ -1,6 +1,7 @@
 package com.company.serviceimpl;
 
 import com.company.entity.Developer;
+import com.company.exception.DeveloperNotFoundException;
 import com.company.helper.DeveloperIdGenerator;
 import com.company.repository.DeveloperRepository;
 import com.company.service.DeveloperService;
@@ -35,7 +36,8 @@ public class DeveloperServiceImpl implements DeveloperService {
     @Override
     public Developer getDeveloperById(int id) {
 
-       Developer developer =  developerRepository.findById(id).orElseThrow(() -> new NullPointerException("Developer With id not found" +id));
+       Developer developer =  developerRepository.findById(id).
+               orElseThrow(() -> new DeveloperNotFoundException("Developer With id not found" +id));
         return developer;
     }
 
@@ -48,11 +50,11 @@ public class DeveloperServiceImpl implements DeveloperService {
     @Override
     public Developer upDateDeveloper(int id, Developer newData) {
 
-        Developer developer = developerRepository.findById(id).orElseThrow(() -> new NullPointerException("No data found for update in db with id" +id));
+        Developer developer = developerRepository.findById(id).orElseThrow(() -> new NullPointerException("No data found for update in db with id : " +id));
         System.err.println("old developer from db " +developer);
         System.err.println("Developer object with values to be updated" +newData );
-        developer.setfName(newData.getfName());
-        developer.setlName(newData.getlName());
+        developer.setFName(newData.getFName());
+        developer.setLName(newData.getLName());
         developer.setAge(newData.getAge());
         developer.setCity(newData.getCity());
         developer.setSalary(newData.getSalary());
